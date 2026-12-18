@@ -10,7 +10,7 @@ import csv
 import json
 import os
 import sqlite3
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable, Optional
 
@@ -92,7 +92,7 @@ class Store:
 
     def import_rows(self, rows: Iterable[dict], source_file: Optional[str] = None) -> int:
         """Import sold-listing rows into the store. Returns count inserted."""
-        now = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
+        now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
         count = 0
         for row in rows:
             price = _parse_price(row.get("price") or row.get("sold_price"))
