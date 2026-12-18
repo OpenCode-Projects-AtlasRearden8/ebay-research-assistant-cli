@@ -1,0 +1,2 @@
+[console_scripts]
+ebay-research = ebay_research_assistant.cli:main

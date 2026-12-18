@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ebay-research-assistant"
+version = "0.1.0"
+description = "Local-first Python CLI for eBay price trend tracking, demand analysis, and listing optimization."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+keywords = ["ebay", "reselling", "price-trends", "ollama", "cli"]
+
+[project.scripts]
+ebay-research = "ebay_research_assistant.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ebay_research_assistant*"]
